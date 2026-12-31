@@ -1,1445 +1,169 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Portafolio Profesional | Rodrigo Jimenez Aguas</title>
-
-
-<style>
-
-/* =====================================================
-   CONFIGURACIÓN GENERAL
-===================================================== */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:"Segoe UI", Arial, sans-serif;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#0b1120;
-    color:#f8fafc;
-}
-
-
-/* =====================================================
-   HERO
-===================================================== */
-
-.hero{
-
-    min-height:65vh;
-
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-
-    text-align:center;
-
-    padding:80px 20px;
-
-    background:
-    linear-gradient(
-        rgba(7,15,30,.92),
-        rgba(7,15,30,.96)
-    ),
-    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600");
-
-    background-size:cover;
-    background-position:center;
-
-    border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-
-.hero h1{
-
-    font-size:52px;
-
-    font-weight:700;
-
-    letter-spacing:1px;
-
-    color:#ffffff;
-
-    margin-bottom:20px;
-}
-
-
-.hero h1::after{
-
-    content:"";
-
-    display:block;
-
-    width:80px;
-
-    height:4px;
-
-    background:#2563eb;
-
-    margin:18px auto 0;
-
-    border-radius:5px;
-}
-
-
-.hero p{
-
-    max-width:900px;
-
-    color:#cbd5e1;
-
-    line-height:1.8;
-
-    font-size:18px;
-
-    margin-top:10px;
-}
-
-
-/* =====================================================
-   CARDS DE NAVEGACIÓN
-===================================================== */
-
-.info{
-
-    max-width:1200px;
-
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(280px,1fr));
-
-    gap:25px;
-
-    padding:60px 20px;
-}
-
-
-.info-card{
-
-    background:#111827;
-
-    border:1px solid #243047;
-
-    border-radius:14px;
-
-    padding:30px;
-
-    text-align:center;
-
-    cursor:pointer;
-
-    position:relative;
-
-    overflow:hidden;
-
-    transition:
-    transform .3s ease,
-    border .3s ease,
-    box-shadow .3s ease;
-}
-
-
-.info-card::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:0;
-    left:0;
-
-    width:100%;
-    height:4px;
-
-    background:#2563eb;
-}
-
-
-.info-card:hover{
-
-    transform:translateY(-7px);
-
-    border-color:#2563eb;
-
-    box-shadow:
-    0 15px 35px rgba(0,0,0,.35);
-}
-
-
-.info-card h3{
-
-    color:#ffffff;
-
-    margin-bottom:12px;
-
-    font-size:21px;
-}
-
-
-.info-card p{
-
-    color:#94a3b8;
-
-    line-height:1.6;
-
-    font-size:15px;
-}
-
-
-/* =====================================================
-   SECCIONES
-===================================================== */
-
-.cursos{
-
-    max-width:1200px;
-
-    margin:auto;
-
-    padding:70px 20px;
-}
-
-
-.cursos h2{
-
-    text-align:center;
-
-    color:#ffffff;
-
-    margin-bottom:45px;
-
-    font-size:34px;
-
-    font-weight:600;
-}
-
-
-.cursos h2::after{
-
-    content:"";
-
-    display:block;
-
-    width:55px;
-
-    height:3px;
-
-    background:#2563eb;
-
-    margin:15px auto 0;
-
-    border-radius:5px;
-}
-
-
-/* =====================================================
-   CONTENEDOR
-===================================================== */
-
-.contenedor{
-
-    max-width:1200px;
-
-    margin:auto;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(320px,1fr));
-
-    gap:25px;
-}
-
-
-/* =====================================================
-   CARDS DE PROYECTOS
-===================================================== */
-
-.card{
-
-    background:
-    linear-gradient(
-        145deg,
-        #111827,
-        #172033
-    );
-
-    border-radius:15px;
-
-    padding:30px;
-
-    text-decoration:none;
-
-    color:white;
-
-    position:relative;
-
-    overflow:hidden;
-
-    border:1px solid #243047;
-
-    transition:
-    transform .3s ease,
-    border .3s ease,
-    box-shadow .3s ease;
-}
-
-
-.card::before{
-
-    content:"";
-
-    position:absolute;
-
-    top:0;
-    left:0;
-
-    width:5px;
-    height:100%;
-
-    background:#2563eb;
-}
-
-
-.card:hover{
-
-    transform:translateY(-8px);
-
-    border-color:#2563eb;
-
-    box-shadow:
-    0 18px 40px rgba(0,0,0,.4);
-}
-
-
-.card-icon{
-
-    font-size:42px;
-
-    margin-bottom:18px;
-}
-
-
-.card h3{
-
-    color:#ffffff;
-
-    margin-bottom:15px;
-
-    font-size:21px;
-}
-
-
-.card p{
-
-    color:#94a3b8;
-
-    line-height:1.7;
-
-    font-size:15px;
-}
-
-
-/* =====================================================
-   BOTONES
-===================================================== */
-
-.btn{
-
-    display:inline-block;
-
-    margin-top:22px;
-
-    background:#2563eb;
-
-    color:#ffffff;
-
-    padding:11px 20px;
-
-    border-radius:8px;
-
-    font-weight:600;
-
-    transition:.3s;
-}
-
-
-.card:hover .btn{
-
-    background:#3b82f6;
-}
-
-
-/* =====================================================
-   COMPETENCIAS
-===================================================== */
-
-.competencia-card{
-
-    background:#111827;
-
-    border:1px solid #243047;
-
-    border-radius:15px;
-
-    padding:30px;
-
-    transition:.3s;
-}
-
-
-.competencia-card:hover{
-
-    border-color:#2563eb;
-
-    transform:translateY(-5px);
-
-    box-shadow:
-    0 12px 30px rgba(0,0,0,.25);
-}
-
-
-.competencia-card h3{
-
-    color:#ffffff;
-
-    margin-bottom:20px;
-
-    font-size:20px;
-}
-
-
-.competencia-card p{
-
-    color:#cbd5e1;
-
-    line-height:2;
-
-    font-size:15px;
-}
-
-
-.competencia-card strong{
-
-    color:#60a5fa;
-}
-
-
-/* =====================================================
-   LOGROS
-===================================================== */
-
-.logro-card{
-
-    background:#111827;
-
-    border:1px solid #243047;
-
-    border-radius:15px;
-
-    padding:30px;
-
-    text-align:center;
-
-    transition:.3s;
-}
-
-
-.logro-card:hover{
-
-    transform:translateY(-5px);
-
-    border-color:#2563eb;
-
-    box-shadow:
-    0 12px 30px rgba(0,0,0,.25);
-}
-
-
-.logro-icon{
-
-    font-size:40px;
-
-    margin-bottom:15px;
-}
-
-
-.logro-card h3{
-
-    color:#ffffff;
-
-    margin-bottom:12px;
-}
-
-
-.logro-card p{
-
-    color:#94a3b8;
-
-    line-height:1.7;
-}
-
-
-/* =====================================================
-   CONTACTO
-===================================================== */
-
-.importante{
-
-    max-width:1100px;
-
-    margin:40px auto 70px;
-
-    background:#111827;
-
-    border-radius:15px;
-
-    border:1px solid #243047;
-
-    padding:40px;
-
-    text-align:center;
-}
-
-
-.importante h2{
-
-    color:#ffffff;
-
-    margin-bottom:20px;
-
-    font-size:28px;
-}
-
-
-.importante h2::after{
-
-    content:"";
-
-    display:block;
-
-    width:50px;
-
-    height:3px;
-
-    background:#2563eb;
-
-    margin:15px auto;
-}
-
-
-.importante p{
-
-    line-height:1.8;
-
-    color:#94a3b8;
-}
-
-
-/* =====================================================
-   FRASE
-===================================================== */
-
-.frase{
-
-    text-align:center;
-
-    padding:60px 20px;
-
-    background:#080e1a;
-
-    border-top:1px solid rgba(255,255,255,.06);
-
-    border-bottom:1px solid rgba(255,255,255,.06);
-}
-
-
-.frase h2{
-
-    color:#cbd5e1;
-
-    font-size:24px;
-
-    font-weight:400;
-
-    font-style:italic;
-}
-
-
-/* =====================================================
-   LÍNEA
-===================================================== */
-
-.linea1{
-
-    width:100%;
-
-    height:1px;
-
-    background:#243047;
-
-    margin:20px 0 50px;
-}
-
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer{
-
-    text-align:center;
-
-    padding:30px;
-
-    color:#64748b;
-
-    background:#070b14;
-
-    font-size:14px;
-}
-
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-@media(max-width:768px){
-
-    .hero{
-
-        min-height:70vh;
-
-        padding:60px 20px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio profesional de Rodrigo Jimenez Aguas. Análisis de datos, automatización y desarrollo de soluciones empresariales.">
+  <title>Rodrigo Jimenez Aguas | Portafolio Profesional</title>
+  <style>
+    :root {
+      --bg:#0b1120; --panel:#111827; --panel2:#172033; --line:#243047;
+      --text:#f8fafc; --muted:#94a3b8; --soft:#cbd5e1; --blue:#2563eb;
+      --blue-light:#60a5fa; --green:#34d399;
     }
-
-
-    .hero h1{
-
-        font-size:34px;
+    * { box-sizing:border-box; margin:0; padding:0; font-family:"Segoe UI",Arial,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:inherit; }
+    .hero {
+      min-height:62vh; display:flex; flex-direction:column; justify-content:center;
+      align-items:center; text-align:center; padding:85px 20px;
+      background:linear-gradient(rgba(7,15,30,.93),rgba(7,15,30,.97)),
+      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1600") center/cover;
+      border-bottom:1px solid rgba(255,255,255,.08);
     }
-
-
-    .hero p{
-
-        font-size:15px;
+    .eyebrow { color:var(--blue-light); text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:700; }
+    .hero h1 { font-size:clamp(34px,6vw,54px); margin:12px 0 18px; line-height:1.15; }
+    .hero p { max-width:900px; color:var(--soft); font-size:17px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px; }
+    .btn { display:inline-block; padding:11px 19px; border-radius:8px; background:var(--blue); color:white; text-decoration:none; font-weight:650; transition:.2s; }
+    .btn:hover { background:#3b82f6; transform:translateY(-2px); }
+    .btn.secondary { background:transparent; border:1px solid #475569; }
+    .section { max-width:1200px; margin:auto; padding:68px 20px; }
+    .section-title { text-align:center; margin-bottom:38px; }
+    .section-title h2 { font-size:clamp(26px,4vw,35px); margin-bottom:10px; }
+    .section-title p { color:var(--muted); max-width:800px; margin:auto; }
+    .section-title h2:after { content:""; display:block; width:55px; height:3px; background:var(--blue); margin:13px auto 0; border-radius:4px; }
+    .intro-grid,.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .panel,.card,.module,.achievement {
+      background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:25px;
+      transition:transform .25s,border-color .25s,box-shadow .25s;
     }
-
-
-    .cursos h2{
-
-        font-size:28px;
-    }
-
-
-    .contenedor{
-
-        grid-template-columns:1fr;
-    }
-
-
-    .info{
-
-        grid-template-columns:1fr;
-    }
-
-
-    .importante{
-
-        margin:30px 20px 50px;
-
-        padding:30px 20px;
-    }
-
-
-    .frase h2{
-
-        font-size:20px;
-    }
-
-}
-
-</style>
-
+    .panel:hover,.card:hover,.module:hover,.achievement:hover { transform:translateY(-5px); border-color:var(--blue); box-shadow:0 14px 32px rgba(0,0,0,.25); }
+    .panel h3,.card h3,.module h3,.achievement h3 { margin-bottom:11px; font-size:20px; }
+    .panel p,.card p,.module p,.achievement p { color:var(--muted); font-size:15px; }
+    .icon { font-size:34px; margin-bottom:13px; }
+    .erp { max-width:1200px; margin:25px auto 0; padding:55px 20px 65px; }
+    .erp-shell { border:1px solid #3157a5; background:linear-gradient(145deg,#172033,#101827); border-radius:20px; padding:30px; text-align:center; }
+    .status { display:inline-block; margin-top:14px; border:1px solid rgba(96,165,250,.35); background:rgba(37,99,235,.14); color:var(--blue-light); border-radius:30px; padding:6px 13px; font-size:12px; font-weight:700; }
+    .erp-shell h2 { font-size:30px; margin:8px 0; }
+    .erp-shell p { max-width:850px; margin:auto; color:var(--soft); }
+    .architecture-label { text-align:center; color:var(--muted); margin:25px 0 15px; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; }
+    .modules { display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:16px; }
+    .module { padding:22px; }
+    .module .module-number { color:var(--blue-light); font-size:12px; font-weight:700; letter-spacing:1px; }
+    .module h3 { margin-top:8px; }
+    .module a { display:inline-block; margin-top:15px; color:var(--blue-light); text-decoration:none; font-weight:650; }
+    .module a:hover { color:#bfdbfe; }
+    .note { color:var(--muted); text-align:center; margin:24px auto 0; max-width:850px; font-size:14px; }
+    .skills { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+    .skill-list { color:var(--soft); line-height:2; }
+    .skill-list strong { color:var(--blue-light); }
+    .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+    .card { display:flex; flex-direction:column; text-decoration:none; }
+    .card p { flex:1; }
+    .card .btn { align-self:flex-start; margin-top:20px; font-size:14px; }
+    .achievements { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+    .contact { max-width:1100px; margin:20px auto 65px; padding:40px 25px; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:16px; }
+    .contact p { color:var(--muted); max-width:800px; margin:10px auto 0; }
+    .quote { text-align:center; padding:55px 20px; background:#080e1a; border-top:1px solid rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.06); color:var(--soft); font-size:22px; font-style:italic; }
+    footer { text-align:center; padding:28px 15px; color:#64748b; background:#070b14; font-size:13px; }
+    @media(max-width:650px) { .hero { min-height:70vh; padding:65px 20px; } .hero p { font-size:15px; } .erp-shell { padding:25px 18px; } .erp-shell h2 { font-size:25px; } }
+  </style>
 </head>
-
-
 <body>
-
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-
-<section class="hero">
-
-    <h1>
-        Rodrigo Jimenez Aguas
-    </h1>
-
-
+  <header class="hero">
+    <span class="eyebrow">Portafolio profesional</span>
+    <h1>Rodrigo Jimenez Aguas</h1>
     <p>
-      Desarrollador de soluciones tecnológicas para análisis de datos, automatización y mejora de procesos empresariales. 
-      Mi trabajo se enfoca en identificar oportunidades de mejora en procesos operativos y administrativos, integrar información de distintas 
-      fuentes y desarrollar herramientas de consulta y seguimiento. He creado soluciones para gestión y análisis de información de personal, 
-      seguimiento de hallazgos, control de tiempos extra y administración de capacitaciones, utilizando herramientas como Microsoft Excel, 
-      fórmulas de automatización y tecnologías web como HTML, CSS y JavaScript. Mi objetivo es seguir construyendo soluciones que mejoren 
-      la eficiencia operativa y fortalezcan la toma de decisiones basada en datos. Justo debajo, agrega tus tres áreas fuertes, 
-      análisis de datos, automatización y desarrollo de soluciones, y muestra resultados concretos de cada una.
+      Desarrollador de soluciones tecnológicas enfocado en análisis de datos,
+      automatización y mejora de procesos empresariales. Identifico oportunidades
+      de mejora, estructuro información de distintas fuentes y construyo herramientas
+      de consulta, control y seguimiento. Actualmente desarrollo <strong>SIGE-FONZ</strong>,
+      una propuesta de ERP modular que reúne soluciones para procesos operativos y administrativos.
     </p>
-
-</section>
-
-
-
-<!-- =====================================================
-     CARDS DE NAVEGACIÓN
-===================================================== -->
-
-<section class="info">
-
-
-    <!-- CARD 1 -->
-
-    <div
-        class="info-card"
-        onclick="irASeccion('competencias')"
-    >
-
-        <h3>
-            Competencias Técnicas
-        </h3>
-
-        <p>
-            Herramientas, tecnologías y conocimientos
-            que utilizo para desarrollar soluciones.
-        </p>
-
+    <div class="hero-actions">
+      <a class="btn" href="#sige-fonz">Conocer SIGE-FONZ</a>
+      <a class="btn secondary" href="#proyectos">Ver proyectos</a>
     </div>
-
-
-
-    <!-- CARD 2 -->
-
-    <div
-        class="info-card"
-        onclick="irASeccion('proyectos')"
-    >
-
-        <h3>
-            Experiencia y Proyectos
-        </h3>
-
-        <p>
-            Proyectos desarrollados y soluciones
-            implementadas para mejorar procesos.
-        </p>
-
-    </div>
-
-
-
-    <!-- CARD 3 -->
-
-    <div
-        class="info-card"
-        onclick="irASeccion('logros')"
-    >
-
-        <h3>
-            Logros y Resultados
-        </h3>
-
-        <p>
-            Resultados obtenidos e impacto generado
-            mediante los proyectos realizados.
-        </p>
-
-    </div>
-
-
-</section>
-
-
-
-<!-- =====================================================
-     COMPETENCIAS TÉCNICAS
-===================================================== -->
-
-<section
-    id="competencias"
-    class="cursos"
->
-
-    <div class="linea1"></div>
-
-
-    <h2>
-        Competencias Técnicas
-    </h2>
-
-
-
-    <div class="contenedor">
-
-
-        <!-- OFFICE -->
-
-        <div class="competencia-card">
-
-            <h3>
-                💻 Paquetería Office
-            </h3>
-
-            <p>
-
-                <strong>Microsoft Excel</strong><br>
-
-                Microsoft Word<br>
-
-                Microsoft PowerPoint<br>
-
-                Microsoft Outlook<br>
-
-                Microsoft Forms
-
-            </p>
-
-        </div>
-
-
-
-        <!-- PROGRAMACIÓN -->
-
-        <div class="competencia-card">
-
-            <h3>
-                🧑‍💻 Lenguajes y Tecnologías
-            </h3>
-
-            <p>
-
-                <strong>HTML</strong><br>
-
-                <strong>CSS</strong><br>
-
-                <strong>JavaScript</strong>
-
-            </p>
-
-        </div>
-
-
-
-        <!-- ANÁLISIS -->
-
-        <div class="competencia-card">
-
-            <h3>
-                📊 Análisis y Visualización
-            </h3>
-
-            <p>
-
-                Dashboards<br>
-
-                KPI<br>
-
-                Tablas dinámicas<br>
-
-                Análisis de datos<br>
-
-                Análisis de tendencias
-
-            </p>
-
-        </div>
-
-
-
-        <!-- AUTOMATIZACIÓN -->
-
-        <div class="competencia-card">
-
-            <h3>
-                ⚙️ Automatización
-            </h3>
-
-            <p>
-
-                Automatización de reportes<br>
-
-                Automatización mediante fórmulas<br>
-
-                Formularios digitales<br>
-
-                Herramientas de control<br>
-
-                Optimización de procesos
-
-            </p>
-
-        </div>
-
-
-
-        <!-- BASES DE DATOS -->
-
-        <div class="competencia-card">
-
-            <h3>
-                🗄️ Manejo de Información
-            </h3>
-
-            <p>
-
-                Organización de información<br>
-
-                Filtrado de datos<br>
-
-                Consolidación de información<br>
-
-                Depuración de datos<br>
-
-                Estructuración de bases de datos
-
-            </p>
-
-        </div>
-
-
-
-        <!-- INDICADORES -->
-
-        <div class="competencia-card">
-
-            <h3>
-                📈 Indicadores
-            </h3>
-
-            <p>
-
-                Desarrollo de KPI<br>
-
-                Seguimiento de indicadores<br>
-
-                Identificación de tendencias<br>
-
-                Análisis de resultados<br>
-
-                Identificación de áreas de oportunidad
-
-            </p>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     PROYECTOS
-===================================================== -->
-
-<section
-    id="proyectos"
-    class="cursos"
->
-
-    <div class="linea1"></div>
-
-
-    <h2>
-        Experiencia y Proyectos
-    </h2>
-
-
-
-    <div class="contenedor">
-
-
-        <!-- PROYECTO 1 -->
-
-        <a
-            href="Proyecto1.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                📊
-            </div>
-
-
-            <h3>
-                Análisis de Tiempos Extra y SNC
-            </h3>
-
-
-            <p>
-
-                Análisis de tiempos extra y SNC
-                (Servicio No Cubierto) para identificar
-                tendencias y áreas de oportunidad,
-                optimizando la cobertura y distribución
-                del personal.
-
-            </p>
-
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-     <!-- PROYECTO 2 -->
-
-        <a
-            href="Hallazgos.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                📊
-            </div>
-
-        
-            <h3>
-                Análisis de Hallazgos
-            </h3>
-
-            <p>
-
-                Análisis hallazgos para identificar
-                tendencias y áreas de oportunidad,
-                optimizando la cobertura y distribución
-                del personal.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-               <!-- PROYECTO 3 -->
-
-        <a
-            href="Cuadre.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                👥
-            </div>
-
-            <h3>
-                Cuadre de Personal
-            </h3>
-
-            <p>
-
-                Análisis de vacantes mediante un sistema
-                de cuadre por grupos, facilitando el control
-                y seguimiento de la distribución del personal.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-        <!--Proyecto 4-->
-
-         <a
-            href="Capacitacion.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                🌐
-            </div>
-
-            <h3>
-                Plataforma de capacitacion
-            </h3>
-
-            <p>
-
-                Desarrollo de una plataforma para capacitar al 
-                personal y evaluar.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-        <!--Proyecto 5-->
-
-         <a
-            href="Matriz.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                📋
-            </div>
-
-            <h3>
-                Matriz de capacitacion
-            </h3>
-
-            <p>
-
-                Desarrollo de una herramienta para la demostracion 
-                de diplomas y cursos finalizados por elemento y su grupo.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-        <!--Proyecto 6-->
-
-         <a
-            href="Computacion.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                📦
-            </div>
-
-            <h3>
-                Sistema de inventario (computacion)
-            </h3>
-
-            <p>
-
-                Desarrollo de una herramienta para el analisis y
-                concentrado de informacion.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-        <!-- PROYECTO 3 -->
-
-        <a
-            href="Proyecto3.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                📋
-            </div>
-
-            <h3>
-                Automatización de Reportes
-            </h3>
-
-            <p>
-
-                Desarrollo de herramientas para automatizar
-                la concentración, procesamiento y generación
-                de información operativa.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-
-        <!-- PROYECTO 4 -->
-
-        <a
-            href="Proyecto4.html"
-            class="card"
-        >
-
-            <div class="card-icon">
-                📈
-            </div>
-
-            <h3>
-                Desarrollo de Dashboards
-            </h3>
-
-            <p>
-
-                Diseño de dashboards para visualizar
-                indicadores, tendencias y resultados,
-                facilitando el análisis de información.
-
-            </p>
-
-            <span class="btn">
-                Ver proyecto →
-            </span>
-
-        </a>
-
-    </div>
-
-        
-
-</section>
-
-
-
-<!-- =====================================================
-     LOGROS Y RESULTADOS
-===================================================== -->
-
-<section
-    id="logros"
-    class="cursos"
->
-
-    <div class="linea1"></div>
-
-
-    <h2>
-        Logros y Resultados
-    </h2>
-
-
-
-    <div class="contenedor">
-
-
-        <!-- LOGRO 1 -->
-
-        <div class="logro-card">
-
-            <div class="logro-icon">
-                📉
-            </div>
-
-
-            <h3>
-                Análisis de Información
-            </h3>
-
-
-            <p>
-
-                Transformación de información dispersa
-                en datos estructurados para facilitar
-                el análisis y seguimiento de los procesos.
-
-            </p>
-
-        </div>
-
-
-
-        <!-- LOGRO 2 -->
-
-        <div class="logro-card">
-
-            <div class="logro-icon">
-                ⚙️
-            </div>
-
-
-            <h3>
-                Automatización
-            </h3>
-
-
-            <p>
-
-                Reducción de actividades manuales mediante
-                fórmulas, herramientas digitales y
-                automatización de reportes.
-
-            </p>
-
-        </div>
-
-
-
-        <!-- LOGRO 3 -->
-
-        <div class="logro-card">
-
-            <div class="logro-icon">
-                📊
-            </div>
-
-
-            <h3>
-                Desarrollo de Indicadores
-            </h3>
-
-
-            <p>
-
-                Creación de indicadores y dashboards
-                para facilitar la interpretación
-                de información operativa.
-
-            </p>
-
-        </div>
-
-
-
-        <!-- LOGRO 4 -->
-
-        <div class="logro-card">
-
-            <div class="logro-icon">
-                💡
-            </div>
-
-
-            <h3>
-                Mejora de Procesos
-            </h3>
-
-
-            <p>
-
-                Identificación de áreas de oportunidad
-                para mejorar el control, seguimiento
-                y toma de decisiones.
-
-            </p>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- =====================================================
-     CONTACTO
-===================================================== -->
-
-<section class="importante">
-
-
-    <h2>
-        Contacto
-    </h2>
-
-
-    <p>
-
-        Si deseas conocer más acerca de los proyectos,
-        herramientas o soluciones desarrolladas, puedes
-        consultar cada proyecto desde este portafolio.
-
-        <br><br>
-
-        El objetivo es mostrar cómo el análisis de datos,
-        la automatización y el desarrollo de herramientas
-        pueden contribuir a mejorar los procesos
-        y facilitar la toma de decisiones.
-
-    </p>
-
-
-</section>
-
-
-
-<!-- =====================================================
-     FRASE
-===================================================== -->
-
-<section class="frase">
-
-    <h2>
-
-        ✨ "Aprender constantemente es la mejor
-        herramienta para crecer profesionalmente."
-
-    </h2>
-
-</section>
-
-
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
-<footer>
-
-    © 2026 Rodrigo Jimenez Aguas | Portafolio Profesional
-
-</footer>
-
-
-
-<!-- =====================================================
-     JAVASCRIPT
-===================================================== -->
-
-<script>
-
-function irASeccion(id){
-
-    const seccion = document.getElementById(id);
-
-    if(seccion){
-
-        seccion.scrollIntoView({
-
-            behavior:"smooth",
-
-            block:"start"
-
-        });
-
-    }
-
-}
-
-</script>
-
-
+  </header>
+
+  <main>
+    <section class="section" aria-label="Enfoque profesional">
+      <div class="intro-grid">
+        <article class="panel"><div class="icon">📊</div><h3>Análisis de datos</h3><p>Consolidación, depuración e interpretación de información para convertir datos dispersos en indicadores útiles.</p></article>
+        <article class="panel"><div class="icon">⚙️</div><h3>Automatización</h3><p>Diseño de herramientas que reducen tareas repetitivas, facilitan el seguimiento y estandarizan actividades.</p></article>
+        <article class="panel"><div class="icon">💻</div><h3>Desarrollo de soluciones</h3><p>Construcción de herramientas con Excel, HTML, CSS y JavaScript, orientadas a necesidades reales de operación.</p></article>
+      </div>
+    </section>
+
+    <section class="erp" id="sige-fonz">
+      <div class="section-title">
+        <h2>SIGE-FONZ | ERP modular</h2>
+        <p>Un proyecto integral en desarrollo, organizado en submódulos que atienden procesos específicos y que podrán integrarse progresivamente bajo una estructura común.</p>
+      </div>
+      <div class="erp-shell">
+        <span class="eyebrow">Proyecto principal</span>
+        <h2>SIGE-FONZ</h2>
+        <p>Sistema integral de gestión empresarial. La visión es centralizar información, relacionar procesos y facilitar el seguimiento mediante datos e indicadores. Los módulos se presentan por separado porque cada uno resuelve una necesidad concreta y puede evolucionar de manera independiente.</p>
+        <span class="status">Arquitectura modular en desarrollo</span>
+      </div>
+      <p class="architecture-label">Submódulos y soluciones relacionadas</p>
+      <div class="modules">
+        <article class="module"><span class="module-number">MÓDULO 01</span><h3>👥 Gestión de personal</h3><p>Concentración y seguimiento de información del personal, grupos, altas, bajas, estatus y distribución operativa.</p><a href="Cuadre.html">Explorar cuadre de personal →</a></article>
+        <article class="module"><span class="module-number">MÓDULO 02</span><h3>🎓 Capacitación</h3><p>Consulta de cursos, evaluaciones y seguimiento de actividades formativas del personal.</p><a href="Capacitacion.html">Explorar plataforma →</a><br><a href="Matriz.html">Consultar matriz de capacitación →</a></article>
+        <article class="module"><span class="module-number">MÓDULO 03</span><h3>📋 Hallazgos y seguimiento</h3><p>Registro, clasificación y análisis de hallazgos para identificar recurrencias, pendientes y oportunidades de mejora.</p><a href="Hallazgos.html">Explorar hallazgos →</a></article>
+        <article class="module"><span class="module-number">MÓDULO 04</span><h3>📈 Indicadores operativos</h3><p>Análisis de tiempos extra y servicios no cubiertos para observar tendencias y apoyar el control operativo.</p><a href="Proyecto1.html">Explorar indicadores →</a></article>
+        <article class="module"><span class="module-number">MÓDULO 05</span><h3>📦 Inventario tecnológico</h3><p>Organización y consulta de información relacionada con equipos y recursos tecnológicos.</p><a href="Computacion.html">Explorar inventario →</a></article>
+        <article class="module"><span class="module-number">MÓDULO 06</span><h3>⚡ Automatización y reportes</h3><p>Herramientas para concentrar, procesar y presentar información operativa y administrativa.</p><a href="Proyecto3.html">Explorar automatización →</a></article>
+        <article class="module"><span class="module-number">MÓDULO 07</span><h3>📊 Dashboards</h3><p>Visualización de indicadores, resultados y tendencias para facilitar la interpretación de información.</p><a href="Proyecto4.html">Explorar dashboards →</a></article>
+      </div>
+      <p class="note">La integración central, la base de datos compartida, los usuarios y los permisos forman parte de la evolución prevista. Esta presentación distingue los avances existentes de las capacidades que aún están proyectadas.</p>
+    </section>
+
+    <section class="section" id="competencias">
+      <div class="section-title"><h2>Competencias técnicas</h2><p>Herramientas y conocimientos aplicados al análisis, control y desarrollo de soluciones.</p></div>
+      <div class="skills">
+        <article class="panel"><h3>💻 Paquetería Office</h3><p class="skill-list"><strong>Microsoft Excel</strong><br>Word · PowerPoint · Outlook · Forms</p></article>
+        <article class="panel"><h3>🧑‍💻 Lenguajes y tecnologías</h3><p class="skill-list"><strong>HTML</strong><br><strong>CSS</strong><br><strong>JavaScript</strong></p></article>
+        <article class="panel"><h3>📊 Análisis y visualización</h3><p class="skill-list">Dashboards<br>KPI<br>Tablas dinámicas<br>Análisis de datos y tendencias</p></article>
+        <article class="panel"><h3>⚙️ Automatización</h3><p class="skill-list">Automatización de reportes<br>Fórmulas<br>Formularios digitales<br>Optimización de procesos</p></article>
+        <article class="panel"><h3>🗄️ Manejo de información</h3><p class="skill-list">Organización y depuración<br>Filtrado y consolidación<br>Estructuración de información</p></article>
+        <article class="panel"><h3>📈 Indicadores</h3><p class="skill-list">Desarrollo y seguimiento de KPI<br>Identificación de tendencias<br>Análisis de resultados</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="section-title"><h2>Experiencia y proyectos</h2><p>Soluciones y herramientas documentadas individualmente dentro de la arquitectura modular propuesta.</p></div>
+      <div class="projects">
+        <a class="card" href="Proyecto1.html"><div class="icon">📊</div><h3>Análisis de tiempos extra y SNC</h3><p>Análisis de tiempos extra y servicios no cubiertos para identificar tendencias y áreas de oportunidad en la cobertura del personal.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Hallazgos.html"><div class="icon">📋</div><h3>Análisis de hallazgos</h3><p>Seguimiento y análisis de hallazgos para identificar recurrencias, pendientes y oportunidades de mejora.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Cuadre.html"><div class="icon">👥</div><h3>Cuadre de personal</h3><p>Herramienta de concentración y análisis de personal por grupos, con seguimiento de estatus y distribución.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Capacitacion.html"><div class="icon">🎓</div><h3>Plataforma de capacitación</h3><p>Plataforma para presentar contenidos de capacitación y aplicar evaluaciones al personal.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Matriz.html"><div class="icon">📑</div><h3>Matriz de capacitación</h3><p>Consulta de cursos y diplomas concluidos por persona y grupo.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Computacion.html"><div class="icon">📦</div><h3>Inventario de cómputo</h3><p>Herramienta para organizar y concentrar información de recursos tecnológicos.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Proyecto3.html"><div class="icon">⚡</div><h3>Automatización de reportes</h3><p>Herramientas para automatizar la concentración, el procesamiento y la generación de información operativa.</p><span class="btn">Ver proyecto →</span></a>
+        <a class="card" href="Proyecto4.html"><div class="icon">📈</div><h3>Desarrollo de dashboards</h3><p>Visualización de indicadores, tendencias y resultados para facilitar el análisis de información.</p><span class="btn">Ver proyecto →</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="logros">
+      <div class="section-title"><h2>Logros y resultados</h2><p>Capacidades que se reflejan en las herramientas y proyectos desarrollados.</p></div>
+      <div class="achievements">
+        <article class="achievement"><div class="icon">📉</div><h3>Análisis de información</h3><p>Transformación de información dispersa en datos estructurados para facilitar el análisis y seguimiento.</p></article>
+        <article class="achievement"><div class="icon">⚙️</div><h3>Automatización</h3><p>Reducción de actividades manuales mediante fórmulas, herramientas digitales y automatización de reportes.</p></article>
+        <article class="achievement"><div class="icon">📊</div><h3>Desarrollo de indicadores</h3><p>Creación de indicadores y dashboards para facilitar la interpretación de información operativa.</p></article>
+        <article class="achievement"><div class="icon">💡</div><h3>Mejora de procesos</h3><p>Identificación de áreas de oportunidad para mejorar el control, seguimiento y toma de decisiones.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <h2>Contacto y proyectos</h2>
+      <p>Este portafolio documenta soluciones tecnológicas, herramientas de análisis y avances de una arquitectura ERP modular. Cada proyecto puede consultarse de manera individual para conocer su objetivo y alcance.</p>
+    </section>
+  </main>
+
+  <section class="quote"><p>“Aprender constantemente es la mejor herramienta para crecer profesionalmente.”</p></section>
+  <footer>© 2026 Rodrigo Jimenez Aguas | Portafolio Profesional</footer>
 </body>
-
 </html>
